@@ -1,0 +1,54 @@
+name: jenkins-docker-devops-lab
+
+services:
+  docker:
+    image: docker:29-dind
+    privileged: true
+    restart: unless-stopped
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    command: ["--storage-driver=overlay2"]
+    networks:
+      - jenkins
+    volumes:
+      - docker-certs:/certs/client
+      - jenkins-data:/var/jenkins_home
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  jenkins:
+    image: pankajsherchan/jenkins-devops-lab:lts-jdk21
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      docker:
+        condition: service_healthy
+    environment:
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_CERT_PATH: /certs/client
+      DOCKER_TLS_VERIFY: "1"
+    networks:
+      - jenkins
+    volumes:
+      - docker-certs:/certs/client:ro
+      - jenkins-data:/var/jenkins_home
+    ports:
+      - "${JENKINS_HTTP_PORT:-9090}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/login >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+networks:
+  jenkins:
+    driver: bridge
+
+volumes:
+  docker-certs:
+  jenkins-data:
