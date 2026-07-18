@@ -1,4 +1,4 @@
-# Jenkins Docker DevOps Lab
+# Install Jenkins with Docker
 
 A reproducible local Jenkins environment for practicing container-based CI/CD workflows. The custom Jenkins image includes the Docker CLI, Docker Buildx, Docker Compose, AWS CLI v2, and Terraform.
 
