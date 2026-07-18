@@ -2,10 +2,10 @@
 
 FROM jenkins/jenkins:lts-jdk21
 
-LABEL org.opencontainers.image.title="Jenkins Docker DevOps Lab" \
+LABEL org.opencontainers.image.title="Install Jenkins with Docker" \
       org.opencontainers.image.description="Jenkins LTS with Docker, AWS CLI, and Terraform" \
       org.opencontainers.image.authors="Pankaj Sherchan" \
-      org.opencontainers.image.source="https://github.com/pankajsherchan/jenkins-docker-devops-lab"
+      org.opencontainers.image.source="https://github.com/pankajsherchan/install-jenkins-docker"
 
 USER root
 

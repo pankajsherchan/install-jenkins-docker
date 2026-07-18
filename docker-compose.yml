@@ -1,4 +1,4 @@
-name: jenkins-docker-devops-lab
+name: install-jenkins-docker
 
 services:
   docker:
@@ -20,7 +20,7 @@ services:
       retries: 12
 
   jenkins:
-    image: pankajsherchan/jenkins-devops-lab:lts-jdk21
+    image: pankajsherchan/install-jenkins-docker:lts-jdk21
     build:
       context: .
     restart: unless-stopped
